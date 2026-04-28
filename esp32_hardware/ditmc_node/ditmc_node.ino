@@ -405,15 +405,9 @@ void onDataSent(const uint8_t *mac, esp_now_send_status_t status) {
   }
 }
 
-#if defined(ESP_ARDUINO_VERSION_MAJOR) && ESP_ARDUINO_VERSION_MAJOR >= 3
-void onDataRecv(const esp_now_recv_info_t *info, const uint8_t *data, int len) {
-  handleReceivedFrame(info->src_addr, data, len);
-}
-#else
 void onDataRecv(const uint8_t *mac, const uint8_t *data, int len) {
   handleReceivedFrame(mac, data, len);
 }
-#endif
 
 void handleCommand(String command) {
   command.trim();
