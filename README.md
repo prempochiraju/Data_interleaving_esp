@@ -8,6 +8,9 @@ This repository is a cleaned working area for a paper/project on Data Interleavi
 Data_Interleaving/
 |-- README.md
 |-- requirements.txt
+|-- esp32_hardware/
+|   |-- platformio.ini
+|   `-- ditmc_node/
 |-- docs/
 |-- notes/
 |-- src/
@@ -33,6 +36,7 @@ Data_Interleaving/
 - `input_samples/raw_wma/` holds the original sample audio files.
 - `input_samples/converted_wav/` holds the prepared WAV files that the starter analysis pipeline uses.
 - `src/data_interleaving/` contains the cleaned reusable Python code.
+- `esp32_hardware/` contains an ESP32 Arduino/PlatformIO firmware for practical hardware tests over ESP-NOW.
 - `output/analysis/` stores per-file JSON outputs.
 - `results/` stores run summaries in CSV and JSON form.
 - `docs/paper_alignment.md` explains what the PDF specifies, what the code implements faithfully, and what remains assumed or extended.
@@ -65,3 +69,27 @@ python scripts/run_pipeline.py
 - The `smart_ditmc` result is kept as an explicit extension from the older script. It is not the paper's original procedure.
 - The starter pipeline currently analyzes WAV files with the built-in `wave` module, so `.wma` files are preserved as source material but are not decoded automatically.
 - If you later add a conversion step from WMA to WAV, `input_samples/raw_wma/` is the right place to source those files from.
+
+## ESP32 hardware test
+
+The `esp32_hardware/` folder lets you test the DITMC byte interleaving on real ESP32 boards. Flash the same sketch to each ESP32, set one board as `receiver`, and set the two laptop-connected boards as `sender` over Serial Monitor.
+
+Quick receiver setup:
+
+```text
+role receiver
+start
+mac
+```
+
+Quick sender setup:
+
+```text
+role sender
+peer AA:BB:CC:DD:EE:FF
+sample mixed
+interval 1000
+start
+```
+
+Replace `AA:BB:CC:DD:EE:FF` with the receiver MAC printed by the receiver board. See `esp32_hardware/README.md` for the full test procedure and command list.
